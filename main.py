@@ -96,8 +96,8 @@ def make_order(best_buy):
             total_price = best_buy.order(shopping_list)
             print("********")
             print(f"Order made! Total payment: ${total_price}")
-        except ValueError as e:
-            print(f"Error while making order! {e}")
+        except ValueError as error:
+            print(f"Error while making order! {error}")
 
 
 def main():

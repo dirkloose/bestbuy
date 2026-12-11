@@ -27,7 +27,8 @@ class Store:
         """Return all active products."""
         return [product for product in self.products if product.is_active()]
 
-    def order(self, shopping_list) -> float:
+    @staticmethod
+    def order(shopping_list) -> float:
         """Buy all (product, quantity) tuples and return the total price."""
         total_price = 0
         for product, quantity in shopping_list:
