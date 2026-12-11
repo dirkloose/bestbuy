@@ -1,8 +1,11 @@
+"""Command line user interface for the Best Buy store."""
+
 import products
 import store
 
 
 def start(best_buy):
+    """Show the menu and run the chosen action until the user quits."""
     while True:
         print_menu()
         cmd = input("Please choose a number: ")
@@ -20,6 +23,7 @@ def start(best_buy):
 
 
 def print_menu():
+    """Print the store menu."""
     print("")
     print("   Store Menu")
     print("   ----------")
@@ -30,6 +34,7 @@ def print_menu():
 
 
 def list_all_products(best_buy):
+    """Print all active products with their number."""
     print("------")
     for index, product in enumerate(best_buy.get_all_products(), start=1):
         print(f"{index}. {product.name}, Price: ${product.price}, Quantity: {product.quantity}")
@@ -37,11 +42,13 @@ def list_all_products(best_buy):
 
 
 def show_total_amount(best_buy):
+    """Print the total quantity of all items in the store."""
     total_amount = best_buy.get_total_quantity()
     print(f"Total of {total_amount} items in store")
 
 
 def make_order(best_buy):
+    """Collect products and amounts from the user and place the order."""
     # list all products
     list_all_products(best_buy)
 
@@ -94,6 +101,7 @@ def make_order(best_buy):
 
 
 def main():
+    """Set up the initial inventory and start the store."""
     # setup initial stock of inventory
     product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
                     products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
