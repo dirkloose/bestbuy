@@ -45,7 +45,7 @@ class Product:
         if quantity <= 0:
             raise ValueError("Product quantity to buy must be greater than zero")
         if self.quantity < quantity:
-            raise ValueError("Not enough quantity in stock")
+            raise ValueError("Quantity larger than what exists")
 
         self.set_quantity(self.quantity - quantity)
 
